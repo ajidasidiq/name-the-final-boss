@@ -31,6 +31,11 @@ function main(): void {
   if (words < 1 || words > 3) {
     throw new Error(`entry must be 1-3 words, got ${words}`);
   }
+  // Exact-format guard: no leading/trailing whitespace, no double
+  // spaces or newlines — the file must contain the name and nothing else.
+  if (ENTRY !== ENTRY.trim() || /\s{2,}|\n|\r/.test(ENTRY)) {
+    throw new Error("entry must be a single line with single spaces only");
+  }
 
   const outDir = process.env.OUTPUT_DIR ?? "/output";
   mkdirSync(outDir, { recursive: true });
